@@ -1,0 +1,82 @@
+[
+  {
+    "key": "gluing",
+    "statement": "A given section and projection occur together exactly when they arise from valid side presentations whose common subgroups can be identified by one isomorphism satisfying every mixed intersection count.",
+    "quote": "If only a section and projected lattice are specified, they coexist exactly when some local realizations inducing them have adjacent arrangements.",
+    "dependencies": [],
+    "declaration": "ForcedLatticeStages.compatible_iff",
+    "assumptions": [
+      "The labeled table and the coordinate cut are fixed."
+    ]
+  },
+  {
+    "key": "minimum",
+    "statement": "The minimum of the right score minus the left score over fitting lattices is attained and equals the least gap over compatible pairs of records.",
+    "quote": "The proof of \\texttt{minimum\\_gap} then shows that minimizing over the compatible pairs of records gives the attained least gap.",
+    "dependencies": [
+      "gluing"
+    ],
+    "declaration": "ForcedLatticeStages.minimum_gap",
+    "assumptions": [
+      "The set of fitting lattices is finite and nonempty.",
+      "The left score depends only on the section and the right score only on the projection."
+    ]
+  },
+  {
+    "key": "cyclic",
+    "statement": "The section of any fitting lattice and the projection of any other fitting lattice can be realized together.",
+    "quote": "If \\(H\\) is cyclic in every compatible realization, every retained left vertex joins every retained right vertex.",
+    "dependencies": [
+      "gluing"
+    ],
+    "declaration": "ForcedLatticeStages.cyclic_splice",
+    "assumptions": [
+      "Every fitting lattice has cyclic common subgroup."
+    ]
+  },
+  {
+    "key": "squarefree",
+    "statement": "The strict score comparison for every fitting lattice is equivalent to the comparison for all independently chosen fitting sections and projections.",
+    "quote": "In particular this holds for squarefree \\(h\\) (no prime square divides it), including \\(1\\).",
+    "dependencies": [
+      "cyclic"
+    ],
+    "declaration": "ForcedLatticeStages.squarefree_independence",
+    "assumptions": [
+      "The observed common order is squarefree.",
+      "The scores depend only on the section and the projection, respectively."
+    ]
+  },
+  {
+    "key": "thresholds",
+    "statement": "In the four-line family, the dual slope comparison succeeds for every fitting lattice exactly when p^4 < 1260 q^4. It succeeds for every independent pair exactly when p^4 < 1225 q^4.",
+    "quote": "For all \\(p\\ge5\\) prime and all \\(q\\ge1\\), without the size restriction, the separate test succeeds exactly for \\(p<\\sqrt{35}\\,q\\) and forcing holds exactly for \\(p<\\sqrt[4]{1260}\\,q\\).",
+    "dependencies": [],
+    "declaration": "ForcedLatticeStages.Example.slope_thresholds",
+    "assumptions": [
+      "p is prime and at least 5.",
+      "q is a positive integer."
+    ]
+  },
+  {
+    "key": "counterexample",
+    "statement": "The four-line table with p = 83 and q = 14 has dimension 252. Every fitting lattice has a noncyclic common subgroup of order 83^2 and satisfies the strict dual slope comparison. A pair of fitting lattices violates the independent comparison.",
+    "quote": "One explicit choice is \\(p=83,\\ q=14\\), since \\(35\\cdot14^2<83^2\\) and \\(83^4<1260\\cdot14^4\\).",
+    "dependencies": [
+      "thresholds"
+    ],
+    "declaration": "ForcedLatticeStages.Example.noncyclic_counterexample"
+  },
+  {
+    "key": "gaps",
+    "statement": "For the four-line family, the least joint and independent gaps in the dual slope convention are log2(1260 q^4)/4 - log2(p) and log2(1225 q^4)/4 - log2(p), respectively.",
+    "quote": "For every prime \\(p\\ge5\\) and integer \\(q\\ge1\\) with \\(p^2\\ge24q\\), the profile below satisfies\n\\[\n  \\cI=\\log\\frac{\\sqrt{35}\\,q}{p},\\qquad\n  \\cJ=\\log\\frac{\\sqrt[4]{1260}\\,q}{p}.\n\\]",
+    "dependencies": [],
+    "declaration": "ForcedLatticeStages.Example.numerical_gaps",
+    "assumptions": [
+      "p is prime and at least 5.",
+      "q is a positive integer.",
+      "p^2 >= 24 q."
+    ]
+  }
+]
