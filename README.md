@@ -1,6 +1,8 @@
 # Forced lattice stages in Lean
 
-Lean 4 proofs for [Which canonical lattice stages are forced by coordinate observations?](paper/Forced-stages.pdf)
+Lean 4 proofs for [Which canonical lattice stages are forced by coordinate observations?](publication/forced-lattice-stages.pdf)
+
+[Publication package](publication/README.md) · [PDF](publication/forced-lattice-stages.pdf) · [TeX](publication/forced-lattice-stages.tex) · [BibTeX](publication/forced-lattice-stages.bib) · [Lean verification ZIP](publication/forced-lattice-stages-verification.zip)
 
 **The two worst sides can be incompatible.** In dimension 252 there is a labeled table for which every compatible lattice passes the strict slope test. Choosing the left and right sides from different compatible lattices can make the same test fail. The proof quantifies over the entire family of lattices and all positive ranks.
 
@@ -42,7 +44,7 @@ The cache command is optional and downloads prebuilt Mathlib dependencies. The [
 
 [The replay script](replay.sh) builds the library, runs [an axiom audit](checks/Audit.lean) and invokes `lake env leanchecker -v ForcedLatticeStages`. It compares both module lists with the Lean source files on disk. An unimported proof file fails the check. The audit includes private and generated theorem declarations. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The project requires no remote prover or external proof certificate.
 
-See [the local replay report](checks/RESULTS.md) for what was run and [the paper source](paper/Forced-stages.tex) for the informal arguments. The paper files reproduce the [reference manuscript](https://github.com/kummahiih/python-lattice-filtration-equations/tree/47b4e1263645c4952069a193ac42fea584c720fb/paper/forced-stages) byte for byte. The verification map records subsequent proof work.
+See [the local replay report](checks/RESULTS.md) for what was run and [the original paper source](paper/Forced-stages.tex) for the informal arguments. The files in `paper/` reproduce the [reference manuscript](https://github.com/kummahiih/python-lattice-filtration-equations/tree/47b4e1263645c4952069a193ac42fea584c720fb/paper/forced-stages) byte for byte. The verification map records subsequent proof work.
 
 ## License
 
